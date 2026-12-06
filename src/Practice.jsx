@@ -1,10 +1,5 @@
-import { useState } from "react"
-
-
-function Practice(){
-function SearchBar({search, setSearch}){
-const [search, setSearch] = useState("");
-
+function Practice() {
+  return null;
 }
-}
-export default Practice
+
+export default Practice;

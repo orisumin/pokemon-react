@@ -1,17 +1,7 @@
-import { useState } from "react";
-
 function PokemonCard({pokemon}) {
 
-  function AbilityString(abilities){
-    let string = '';
-    abilities.forEach(element => {
-      if (element != abilities[-1]){
-        element = element + ", "
-      }
-      string += element;
-    });
-    return string;
-  }
+  const types = Array.isArray(pokemon.type) ? pokemon.type : [pokemon.type];
+  const abilities = pokemon.abilities ?? pokemon.abiliby ?? [];
   function TypeFontColor(type){
     switch (type){
         case "bug":
@@ -58,10 +48,12 @@ function PokemonCard({pokemon}) {
   return (
     <div className="card">
         <div className="img-part">
-            <img src={pokemon.imglink} alt={`${pokemon.name} image`} className="pokemon"/> 
+            <img src={`/${pokemon.img}`} alt={`${pokemon.name} image`} className="pokemon"/>
             <div className="PKMtype">
-                <p style={{color: TypeFontColor(pokemon.type)}}><b>{pokemon.type}</b> </p>
-                <img src={pokemon.type}/>
+                <p style={{color: TypeFontColor(types[0])}}><b>{types.join(', ')}</b> </p>
+                {types.map(type =>
+                    <img key={type} src={`/img/${type}.png`} alt={`${type} type`}/>
+                )}
             </div>
         </div>
         <div className="description">
@@ -69,7 +61,7 @@ function PokemonCard({pokemon}) {
                 <p className="category">{pokemon.category}</p>
                 <p>Height: {pokemon.height}m
                     <br/>Weight: {pokemon.weight}kg
-                    <br/>Ability: {AbilityString(pokemon.abilities)}
+                    <br/>Ability: {abilities.join(', ')}
                 </p>
         </div>
     </div>
