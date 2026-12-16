@@ -1,16 +1,53 @@
-# React + Vite
+# Pokemon Search Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Pokémon Violet base-form catalog built with React and Vite. Search by Pokémon name to find cards showing each Pokémon's image, type, category, height, weight, and abilities. Pokémon data and images are stored locally in the project; no backend or database is required.
 
-Currently, two official plugins are available:
+## Instructions for Build and Use
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Clone or download this repository.
+2. Open a terminal in the project root (the directory containing `package.json`).
+3. Install dependencies:
 
-## React Compiler
+   ```sh
+   npm install
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+4. Start the Vite development server:
 
-## Expanding the ESLint configuration
+   ```sh
+   npm run dev
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+5. Open the local URL printed in the terminal (Vite normally uses `http://localhost:5173`).
+
+## Instructions for using the software:
+
+1. Open the website in a browser.
+2. Enter all or part of a Pokémon's name in the search field. Search is case-insensitive and updates the cards as you type.
+3. Read the matching Pokémon cards for type, category, height, weight, and abilities.
+
+The type checkboxes are currently presentational and do not filter the cards yet.
+
+## Development Environment
+
+The project uses:
+
+* Node.js and npm
+* React 19 and React DOM
+* Vite 8 for the development server and production build
+* JavaScript with JSX
+* CSS
+
+## Useful Websites to Learn More
+
+* React documentation: https://react.dev/learn
+* Vite documentation: https://vite.dev/guide/
+* Bro Code React tutorial: https://youtu.be/CgkZ7MvWUAA
+
+## Future Work
+
+The following items I plan to fix, improve, and/or add to this project in the future:
+
+* [ ] Connect the type checkboxes to Pokémon filtering.
+* [ ] Add image fallbacks and further responsive layout checks.
+* [ ] Move Pokémon data into a reusable data file.
